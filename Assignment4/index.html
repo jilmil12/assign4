@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jilmil's Portfolio</title>
+  <link rel="stylesheet" href="style.css"> 
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">Jilmil</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Jilmil's Personal Space</h1>
+    <img src="assets/pfp.jpg" alt="Profile picture of Jilmil Borgoyary" class="profile-pic">
+    
+    <section id="about">
+      <p><strong>Name:</strong> Jilmil Borgoyary</p>
+      <p><strong>About me:</strong><br>
+        I am a student currently pursuing my studies in Computer Science.<br>
+        I also run a small business selling handmade crafts online.<br>
+        Here's the link to my shop: 
+        <a href="https://www.instagram.com/miffy__iffy/" target="_blank">My Shop</a>
+      </p>
+    </section>
+
+    <section id="education">
+      <h2>My Education</h2>
+      <ul>
+        <li>2021–2023: The Reality Public School</li>
+        <li>2023–Present: Pursuing a Bachelor's degree in Computer Science</li>
+      </ul>
+    </section>
+
+    <section id="portfolio">
+      <h2>My Portfolio</h2>
+      <p>My projects and shop work.</p>
+    </section>
+
+    <section id="gallery">
+      <h2>My Gallery</h2>
+      <div class="gallery-container">
+        <img id="main-image" src="assets/image1.jpeg" alt="Main Gallery Image">
+      </div>
+      <div class="thumbnails">
+        <img src="assets/image1.jpeg" alt="Thumbnail 1" class="thumbnail">
+        <img src="assets/image2.jpeg" alt="Thumbnail 2" class="thumbnail">
+        <img src="assets/image3.jpeg" alt="Thumbnail 3" class="thumbnail">
+        <img src="assets/image4.jpeg" alt="Thumbnail 4" class="thumbnail">
+        <img src="assets/image5.jpeg" alt="Thumbnail 5" class="thumbnail">
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: jilmilborgoyary@gmail.com</p>
+      <p><a href="https://www.instagram.com/miffy__iffy/" target="_blank">Instagram Shop</a></p>
+    </section>
+  </div>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("navLinks");
+    const links = navLinks.querySelectorAll("a");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+    links.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+
+    const mainImage = document.getElementById("main-image");
+    const thumbnails = document.querySelectorAll(".thumbnail");
+
+    thumbnails.forEach(thumbnail => {
+      thumbnail.addEventListener("click", () => {
+        mainImage.src = thumbnail.src;
+        thumbnails.forEach(img => img.classList.remove("active"));
+        thumbnail.classList.add("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
